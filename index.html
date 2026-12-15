@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rumo aos 10 milhões · Solturi</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.0.8/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.0.8/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.0.8/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.0.8/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.0.8/700.css">
+<style>
+:root{--bg:#081430;--card:rgba(13,28,62,.86);--card2:#13244D;--bd:rgba(150,180,235,.20);--ink:#EEF3FB;--soft:#97AACB;--mute:#6C80A6;
+--b1:#1E3F86;--b2:#3E7BEA;--b3:#A9C8FF;--or:#F0A060;--g1:#F3E3B3;--g2:#D9B868;--g3:#A8853A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#060708;overflow:hidden;font-family:'Manrope',Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:
+ radial-gradient(1100px 700px at 25% 35%,rgba(30,90,190,.40),rgba(30,90,190,0) 70%),
+ radial-gradient(900px 600px at 100% 100%,rgba(217,106,24,.14),rgba(217,106,24,0) 70%),
+ linear-gradient(160deg,#0B1D45,#081430 55%,#060F26)}
+#stage:before{content:"";position:absolute;inset:-2px;pointer-events:none;opacity:.55;
+ background-image:
+  linear-gradient(rgba(140,175,235,.20) 3px,transparent 3px),
+  linear-gradient(90deg,rgba(140,175,235,.20) 3px,transparent 3px),
+  linear-gradient(90deg,rgba(140,175,235,.07) 1px,transparent 1px),
+  linear-gradient(rgba(140,175,235,.05) 1px,transparent 1px);
+ background-size:96px 144px,96px 144px,32px 144px,96px 24px}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(170,200,255,.06) 45%,rgba(255,255,255,0) 60%)}
+.hdr{position:absolute;left:56px;right:56px;top:30px;height:70px;display:flex;align-items:center;justify-content:space-between}
+.hdr img{height:50px}
+.hdr .ttl{font-size:24px;font-weight:300;color:var(--soft)}
+.hdr .ttl b{font-weight:600;color:var(--ink)}
+.hdr .upd{font-size:16px;color:var(--soft);text-align:right;line-height:1.45}
+.hdr .upd b{color:var(--ink);font-weight:600}
+.card{position:absolute;background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ct{font-size:24px;font-weight:500}
+.cs{font-size:16px;color:var(--soft);margin-top:6px}
+.lbl{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
+/* HERO */
+.hero{left:56px;top:118px;width:1080px;height:420px;padding:36px 40px}
+.nums{display:flex;align-items:flex-end;gap:44px;margin-top:30px}
+.big{font-size:104px;font-weight:300;line-height:.95;letter-spacing:-3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .cur{font-size:.6em;letter-spacing:-1px;margin-right:10px}
+.kv .v{font-size:34px;font-weight:300;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.kv .v.or{color:var(--or)}
+.under{font-size:20px;color:var(--soft);margin-top:10px}
+.under b{color:var(--ink);font-weight:500}
+.bar{position:relative;margin-top:30px;width:690px;height:36px;border-radius:18px;background:#1B2D58;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:18px;background:linear-gradient(90deg,var(--b1),var(--b2) 60%,var(--b3));transition:width 2s cubic-bezier(.2,.8,.2,1)}
+.bar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;font-size:15px;font-weight:700;color:#0C1A33;padding:0 14px;opacity:0;transition:opacity .4s 1.6s}
+.ticks{width:690px;display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute)}
+.bearbox{position:absolute;right:30px;bottom:12px;width:300px;height:350px}
+.bearbox svg{position:absolute;left:0;bottom:0;width:300px;height:340px}
+.bubble{position:absolute;right:16px;top:-44px;max-width:320px;background:#B9D2FF;color:#0E1830;font-weight:700;font-size:21px;line-height:1.25;padding:13px 20px;border-radius:16px;text-align:center;transition:opacity .5s,transform .5s}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:12px solid #B9D2FF}
+.bubble.out{opacity:0;transform:translateY(8px)}
+#bearAll{animation:bob 3.2s ease-in-out infinite}
+
+#lids{animation:blink 5s infinite;transform-origin:150px 93px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes tap{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-5deg)}90%{transform:rotate(0)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(1.9)}}
+/* TEAMS */
+.teams{left:56px;top:560px;width:1080px;height:404px;padding:32px 40px}
+.trow{display:grid;grid-template-columns:240px 1fr 130px 64px;align-items:center;gap:20px;height:36px;font-size:19px}
+.trows{margin-top:14px}
+.trow .b{height:10px;background:#1B2D58;border-radius:5px;overflow:hidden}
+.trow .b i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--b1),var(--b2));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.trow .v{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.trow .p{text-align:right;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+/* CONFRA */
+.confra{left:1160px;top:118px;width:704px;height:846px;padding:30px 32px 0;border-color:rgba(217,184,104,.45);background:linear-gradient(180deg,rgba(40,36,24,.92) 0%,rgba(13,24,52,.94) 36%)}
+.confra:before{content:"";position:absolute;left:40px;right:40px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
+.chead{display:flex;align-items:center;gap:16px}
+.wreath{width:64px;height:64px;flex:none}
+.ctitle{font-size:40px;font-weight:300;letter-spacing:-.5px;background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.ctitle b{font-weight:700}
+.ccut{margin-left:auto;text-align:right}
+.ccut .v{font-size:26px;font-weight:300;color:var(--g1);margin-top:4px;white-space:nowrap}
+.colh,.cr{display:grid;grid-template-columns:44px 1fr 66px 74px 132px;gap:10px;align-items:center}
+.colh{margin-top:22px;padding:0 14px 10px 6px;border-bottom:1px solid var(--bd)}
+.colh span{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.colh span:nth-child(n+3),.cr span:nth-child(n+3){text-align:right}
+.cwin{height:676px;overflow-y:auto;overflow-x:hidden;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--g3) #1B2D58;overscroll-behavior:contain}
+.cwin::-webkit-scrollbar{width:8px}
+.cwin::-webkit-scrollbar-track{background:#1B2D58;border-radius:4px}
+.cwin::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--g1),var(--g3));border-radius:4px}
+.cr{height:62px;padding:0 6px;border-bottom:1px solid rgba(150,180,235,.12);font-variant-numeric:tabular-nums}
+.cr .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:#2B210A;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3))}
+.cr .nm{font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr .nm small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.cr .q{font-size:17px;color:#D6D7DB}
+.cr .vl{font-size:22px;font-weight:500;color:var(--g1);white-space:nowrap}
+.cr.t1{background:linear-gradient(90deg,rgba(217,184,104,.13),rgba(217,184,104,0));border-radius:12px}
+.cr.t1 .num{width:40px;height:40px;font-size:17px;box-shadow:0 0 18px rgba(217,184,104,.35)}
+.sep{height:54px;display:flex;align-items:center;gap:14px}
+.sep span{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--bd)}
+.cr.o .num{background:#1B2D58;color:var(--soft);font-weight:600}
+.cr.o .nm{font-weight:500;color:#E4E5E8}
+.cr.o .vl{font-size:19px;color:var(--ink)}
+.cr.o .vl small{display:block;font-size:12px;font-weight:600;color:var(--or)}
+
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:2px;color:#7FE0A8;margin-left:14px;vertical-align:middle;opacity:0;transition:opacity .4s}
+.live.on{opacity:1}
+.live i{width:9px;height:9px;border-radius:50%;background:#3DD68C;box-shadow:0 0 0 0 rgba(61,214,140,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,214,140,.6)}70%{box-shadow:0 0 0 12px rgba(61,214,140,0)}100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}}
+.toast{position:absolute;left:50%;top:26px;transform:translate(-50%,-20px);opacity:0;z-index:20;background:linear-gradient(90deg,#1450A8,#2F6FD8);color:#fff;border:1px solid rgba(255,255,255,.25);padding:16px 30px;border-radius:999px;font-size:24px;font-weight:600;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:opacity .5s,transform .5s;white-space:nowrap}
+.toast b{color:#FFD9B8}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hit{animation:hit .6s ease}
+@keyframes hit{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-3deg)}40%{transform:translateX(9px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.big.flash{color:#B9D2FF;transition:color 1.2s}
+/* ticker */
+.tk{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(5,12,30,.92);border-top:1px solid var(--bd);display:flex;align-items:center;overflow:hidden}
+.tk .lb{flex:none;height:100%;display:flex;align-items:center;padding:0 34px 0 56px;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--soft);border-right:1px solid var(--bd);background:#1450A8;color:#fff;position:relative;z-index:2}
+.tk .run{display:flex;white-space:nowrap;animation:run 60s linear infinite;padding-left:44px}
+.tk .it{font-size:20px;margin-right:60px;color:var(--soft)}
+.tk .it .d{color:var(--b3);font-weight:600;margin-right:10px}
+.tk .it b{color:var(--ink);font-weight:600}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk .run,#bearAll,#bat,#lids{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hdr">
+    <img src="logo-branca.png" alt="Solturi Energia Solar WEG">
+    <div class="ttl"><b>Operação 10 milhões</b> · dezembro<span class="live" id="live"><i></i>AO VIVO</span></div>
+    <div class="upd">Vendas até <b id="ate"></b><br><span id="gen"></span></div>
+  </div>
+
+  <div class="card hero">
+    <div class="ct" id="tag">Faltam para os R$ 10 milhões</div>
+    <div class="cs">Todos os times somados, do dia 1º até 31/12. O urso é a meta: cada venda é um golpe nele.</div>
+    <div class="nums">
+      <div class="big"><span class="cur">R$</span><span id="count">10.000.000</span></div>
+    </div>
+    <div class="under">Já vendemos <b id="ja"></b> · atingido <b id="pct"></b></div>
+    <div class="bar"><i id="bar"></i><span id="barlab"></span></div>
+    <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    <div class="bearbox"><div class="bubble" id="bubble"></div><svg viewBox="40 22 220 288" aria-label="Urso desafiando o time">
+        <ellipse cx="150" cy="300" rx="96" ry="9" fill="#22406E" opacity=".75"/>
+        <g id="bearAll">
+          <!-- pernas -->
+          <ellipse cx="122" cy="262" rx="25" ry="34" fill="#7A4826"/>
+          <ellipse cx="178" cy="262" rx="25" ry="34" fill="#7A4826"/>
+          <ellipse cx="116" cy="294" rx="32" ry="11" fill="#5E3519"/>
+          <ellipse cx="184" cy="294" rx="32" ry="11" fill="#5E3519"/>
+          <!-- corpo -->
+          <ellipse cx="150" cy="200" rx="64" ry="72" fill="#8A5530"/>
+          <ellipse cx="150" cy="214" rx="38" ry="48" fill="#E3BC8E"/>
+          <!-- braço esquerdo com a palma aberta -->
+          <ellipse cx="106" cy="178" rx="17" ry="30" fill="#7A4826" transform="rotate(12 106 178)"/>
+          <g id="palm">
+            <circle cx="103" cy="199" r="16" fill="#7A4826"/>
+            <ellipse cx="103" cy="194" rx="10" ry="6" fill="#E3BC8E"/>
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 3;0 0;0 0" keyTimes="0;0.42;0.5;0.62;1" dur="1.3s" repeatCount="indefinite"/>
+          </g>
+          <!-- taco: empunhado na mão direita, batendo na palma esquerda -->
+          <g transform="translate(206 216)">
+            <g id="bat">
+              <path d="M8 -4 L-40 -5 Q-70 -11 -110 -12.5 Q-127 -12 -127 0 Q-127 12 -110 12.5 Q-70 11 -40 5 L8 4 Z" fill="#D9A05A" stroke="#9A6A2E" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M-60 -7 Q-90 -10 -115 -9" stroke="#F3C98E" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>
+              <rect x="-34" y="-6" width="40" height="12" rx="4" fill="#3A2414"/>
+              <path d="M-26 -6 L-20 6 M-14 -6 L-8 6 M-2 -6 L4 6" stroke="#6B4528" stroke-width="2.5"/>
+              <ellipse cx="11" cy="0" rx="4" ry="8" fill="#9A6A2E"/>
+              <path d="M-98 -12 L-98 12" stroke="#F08A3C" stroke-width="4" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="36;36;18;22;18;36" keyTimes="0;0.15;0.42;0.5;0.58;1" calcMode="spline" keySplines="0 0 1 1;.6 0 1 1;.2 .8 .4 1;.4 0 .6 1;.3 0 .4 1" dur="1.3s" repeatCount="indefinite"/>
+            </g>
+          </g>
+          <!-- braço direito segurando o taco -->
+          <ellipse cx="198" cy="186" rx="18" ry="31" fill="#7A4826" transform="rotate(-14 198 186)"/>
+          <circle cx="206" cy="216" r="16" fill="#7A4826"/>
+          <path d="M196 210 Q206 206 216 210" stroke="#5E3519" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- cabeça -->
+          <circle cx="106" cy="50" r="19" fill="#8A5530"/><circle cx="106" cy="50" r="9" fill="#E3BC8E"/>
+          <circle cx="194" cy="50" r="19" fill="#8A5530"/><circle cx="194" cy="50" r="9" fill="#E3BC8E"/>
+          <circle cx="150" cy="94" r="55" fill="#8A5530"/>
+          <ellipse cx="150" cy="120" rx="28" ry="20" fill="#E3BC8E"/>
+          <ellipse cx="150" cy="108" rx="11" ry="7.5" fill="#3A2414"/>
+          <!-- rosto: bravo, desafiando -->
+          <g id="faceSmug">
+            <path d="M108 70 L141 84" stroke="#3E2210" stroke-width="8" stroke-linecap="round"/>
+            <path d="M192 70 L159 84" stroke="#3E2210" stroke-width="8" stroke-linecap="round"/>
+            <g id="lids">
+              <path d="M117 86 L140 92 L136 99 Q124 100 117 92 Z" fill="#1A0F08"/>
+              <path d="M183 86 L160 92 L164 99 Q176 100 183 92 Z" fill="#1A0F08"/>
+              <circle cx="131" cy="93" r="2" fill="#F08A3C"/>
+              <circle cx="169" cy="93" r="2" fill="#F08A3C"/>
+            </g>
+            <path d="M131 131 Q150 122 169 131 Q150 141 131 131 Z" fill="#3A2414"/>
+            <path d="M137 128 L140 134 L143 127 Z M157 127 L160 134 L163 128 Z" fill="#FFF7E8"/>
+            <path transform="translate(-10 14)" d="M186 44 l8 -8 M190 48 l9 -3 M184 40 l2 -10" stroke="#F08A3C" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- rosto: chorando (meta batida) -->
+          <g id="faceCry" style="display:none">
+            <path d="M114 88 Q125 96 136 88" stroke="#2A1A0E" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M164 88 Q175 96 186 88" stroke="#2A1A0E" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M114 74 L134 68" stroke="#5A361C" stroke-width="5" stroke-linecap="round"/>
+            <path d="M166 68 L186 74" stroke="#5A361C" stroke-width="5" stroke-linecap="round"/>
+            <path d="M138 134 Q150 124 162 134" stroke="#3A2414" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M120 94 Q114 116 120 144 Q128 126 126 94 Z" fill="#6FB4FF"/>
+            <path d="M180 94 Q174 116 180 144 Q188 126 186 94 Z" fill="#6FB4FF"/>
+          </g>
+        </g>
+      </svg>
+</div>
+  </div>
+
+  <div class="card teams">
+    <div class="ct">Dano por time</div>
+    <div class="cs">Quanto cada time já somou para os 10 milhões</div>
+    <div class="trows" id="teams"></div>
+  </div>
+
+  <div class="card confra">
+    <div class="chead">
+      <svg class="wreath" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7B8"/><stop offset=".5" stop-color="#E2C27A"/><stop offset="1" stop-color="#B8913F"/></linearGradient></defs>
+        <g fill="url(#wg)">
+          <path d="M50 88 C30 86 14 70 12 48 C12 40 14 32 18 26 C16 36 18 48 24 58 C32 72 42 80 50 82 Z"/>
+          <path d="M50 88 C70 86 86 70 88 48 C88 40 86 32 82 26 C84 36 82 48 76 58 C68 72 58 80 50 82 Z"/>
+          <ellipse cx="17" cy="38" rx="4" ry="9" transform="rotate(-20 17 38)"/><ellipse cx="18" cy="54" rx="4" ry="9" transform="rotate(-45 18 54)"/><ellipse cx="26" cy="68" rx="4" ry="9" transform="rotate(-60 26 68)"/><ellipse cx="37" cy="78" rx="4" ry="9" transform="rotate(-75 37 78)"/>
+          <ellipse cx="83" cy="38" rx="4" ry="9" transform="rotate(20 83 38)"/><ellipse cx="82" cy="54" rx="4" ry="9" transform="rotate(45 82 54)"/><ellipse cx="74" cy="68" rx="4" ry="9" transform="rotate(60 74 68)"/><ellipse cx="63" cy="78" rx="4" ry="9" transform="rotate(75 63 78)"/>
+        </g>
+        <text x="50" y="60" text-anchor="middle" font-family="Manrope,Arial" font-weight="700" font-size="30" fill="url(#wg)">10</text>
+      </svg>
+      <div><div class="ctitle">Confra <b>dos 10</b></div><div class="cs" style="margin-top:4px">Maiores faturamentos de dezembro</div></div>
+      <div class="ccut"><div class="lbl">Corte atual</div><div class="v" id="corte"></div></div>
+    </div>
+    <div class="colh"><span>#</span><span>Representante</span><span>Vendas</span><span>Clientes</span><span>Faturado</span></div>
+    <div class="cwin" id="cwin"><div id="clist"></div></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="tk"><div class="lb">Últimas vendas</div><div class="run" id="run"></div></div>
+</div>
+<script>
+var DATA={"gen": 1797365800042, "meta": 10000000, "total": 3499827.08, "ate": "15/12", "gerado": "15/12 às 17h16", "teams": [{"nome": "Comando Solar", "v": 1104767.69}, {"nome": "Furacões", "v": 670916.62}, {"nome": "Raios de Fúria", "v": 346301.0}, {"nome": "Tubarões do Sol", "v": 319685.19}, {"nome": "Titãs dos Pampas", "v": 308393.76}, {"nome": "Legião Germânica", "v": 153183.92}, {"nome": "Capivaras do Sol", "v": 129858.9}, {"nome": "Guardiões do Sol", "v": 10200}], "rank": [{"nome": "Berato Representação", "time": "Comando Solar", "v": 501658.02, "qtd": 33, "cli": 33}, {"nome": "Thiago Parma", "time": "Raios de Fúria", "v": 258322.0, "qtd": 11, "cli": 11}, {"nome": "Cristhian Ivan Verbinem", "time": "Comando Solar", "v": 199251.0, "qtd": 14, "cli": 14}, {"nome": "Wesley Martins", "time": "Comando Solar", "v": 170126.06, "qtd": 14, "cli": 14}, {"nome": "Pedro Otávio Bento", "time": "Furacões", "v": 150728.38, "qtd": 2, "cli": 2}, {"nome": "Diego Vendramin", "time": "Furacões", "v": 139653.12, "qtd": 21, "cli": 21}, {"nome": "Luís Weiss", "time": "Furacões", "v": 132896.49, "qtd": 7, "cli": 7}, {"nome": "Thomas Vyctor", "time": "Comando Solar", "v": 110531.8, "qtd": 6, "cli": 6}, {"nome": "Everson Urbim", "time": "Furacões", "v": 86894.0, "qtd": 6, "cli": 6}, {"nome": "Evandro Bruno Kaschinski", "time": "Legião Germânica", "v": 82081.11, "qtd": 4, "cli": 4}, {"nome": "Mario Augusto Freitas", "time": "Tubarões do Sol", "v": 67950.4, "qtd": 4, "cli": 4}, {"nome": "Luis Dalcanale", "time": "Comando Solar", "v": 67713.81, "qtd": 3, "cli": 3}, {"nome": "Pedro Henrique Dipp", "time": "Titãs dos Pampas", "v": 63000, "qtd": 3, "cli": 3}, {"nome": "Nelykim Urbanski Barbi", "time": "Tubarões do Sol", "v": 58203.6, "qtd": 3, "cli": 3}, {"nome": "Rafael da Cruz", "time": "Tubarões do Sol", "v": 56538.34, "qtd": 2, "cli": 2}, {"nome": "Alexandre Wienen", "time": "Comando Solar", "v": 55487, "qtd": 5, "cli": 5}, {"nome": "Ricardo Germano Mahlke", "time": "Furacões", "v": 47442.96, "qtd": 2, "cli": 2}, {"nome": "Marcelo Krugel", "time": "Titãs dos Pampas", "v": 44000, "qtd": 1, "cli": 1}, {"nome": "Josiane Moraes de Oliveira", "time": "Titãs dos Pampas", "v": 41127, "qtd": 9, "cli": 9}, {"nome": "Dyan Cristhoffer Dartora", "time": "Capivaras do Sol", "v": 40778.81, "qtd": 1, "cli": 1}, {"nome": "Edijane Gomes Teixeira dos Santos", "time": "Furacões", "v": 38861.8, "qtd": 2, "cli": 2}, {"nome": "Jonatas Correa", "time": "Titãs dos Pampas", "v": 38820, "qtd": 4, "cli": 4}, {"nome": "Gabriel Leonardo da Cunha", "time": "Capivaras do Sol", "v": 38706, "qtd": 2, "cli": 2}, {"nome": "L&G Representação", "time": "Tubarões do Sol", "v": 37083.24, "qtd": 3, "cli": 3}, {"nome": "Joao Carlos Tavares Portilio", "time": "Furacões", "v": 36400, "qtd": 2, "cli": 2}, {"nome": "Gustavo Tadra Vargas", "time": "Raios de Fúria", "v": 34327, "qtd": 1, "cli": 1}, {"nome": "Andre Luis Nascimento", "time": "Tubarões do Sol", "v": 32500.26, "qtd": 1, "cli": 1}, {"nome": "Amilton Keller", "time": "Titãs dos Pampas", "v": 32062, "qtd": 3, "cli": 3}, {"nome": "Pablo Maciel Eggert", "time": "Tubarões do Sol", "v": 31316.04, "qtd": 2, "cli": 2}, {"nome": "Franzmann Representações", "time": "Legião Germânica", "v": 29900, "qtd": 1, "cli": 1}, {"nome": "Franz Douglas Capeleto", "time": "Capivaras do Sol", "v": 25418.8, "qtd": 1, "cli": 1}, {"nome": "Claudio Ancai Mendes Junior", "time": "Legião Germânica", "v": 25239.38, "qtd": 1, "cli": 1}, {"nome": "Mateus Tanzi Pereira Scariot", "time": "Capivaras do Sol", "v": 24955.29, "qtd": 1, "cli": 1}, {"nome": "Naiara de Aguiar", "time": "Furacões", "v": 23510, "qtd": 1, "cli": 1}, {"nome": "Manfredo Carlos Voss Cerbino Neto", "time": "Tubarões do Sol", "v": 23093.31, "qtd": 1, "cli": 1}, {"nome": "Dionei Beck", "time": "Raios de Fúria", "v": 21602, "qtd": 2, "cli": 2}, {"nome": "José Guilherme Barbosa Vieira", "time": "Raios de Fúria", "v": 18050, "qtd": 1, "cli": 1}, {"nome": "Luciano Maier", "time": "Titãs dos Pampas", "v": 17734.76, "qtd": 4, "cli": 4}, {"nome": "Karina Borges", "time": "Titãs dos Pampas", "v": 17500, "qtd": 1, "cli": 1}, {"nome": "Eduardo Bettim", "time": "Titãs dos Pampas", "v": 16000, "qtd": 1, "cli": 1}, {"nome": "Silas Messias Bispo de Santana", "time": "Legião Germânica", "v": 15963.43, "qtd": 1, "cli": 1}, {"nome": "Edson Carlos dos Santos", "time": "Furacões", "v": 14529.87, "qtd": 2, "cli": 2}, {"nome": "Joel Wagner de Melo Arcanjo", "time": "Raios de Fúria", "v": 14000, "qtd": 1, "cli": 1}, {"nome": "Camila Goulart", "time": "Titãs dos Pampas", "v": 13900, "qtd": 1, "cli": 1}, {"nome": "Paula Secchi", "time": "Titãs dos Pampas", "v": 13500, "qtd": 2, "cli": 2}, {"nome": "Alfredo Ramsdorf Neto", "time": "Tubarões do Sol", "v": 13000, "qtd": 1, "cli": 1}, {"nome": "Carlos Schemes", "time": "Titãs dos Pampas", "v": 10750, "qtd": 1, "cli": 1}, {"nome": "Kauan Grigio de Almeida", "time": "Guardiões do Sol", "v": 10200, "qtd": 1, "cli": 1}], "rec": [{"nome": "Mateus Tanzi Pereira Scariot", "time": "Capivaras do Sol", "v": 24955.29, "cid": "Contenda/PR", "data": "15/12", "prod": "Solar"}, {"nome": "Ricardo Germano Mahlke", "time": "Furacões", "v": 17428.09, "cid": "Três Barras/SC", "data": "15/12", "prod": "Solar"}, {"nome": "Berato Representação", "time": "Comando Solar", "v": 14500.0, "cid": "Joinville/SC", "data": "15/12", "prod": "Solar"}, {"nome": "Evandro Bruno Kaschinski", "time": "Legião Germânica", "v": 13699, "cid": "Massaranduba/SC", "data": "15/12", "prod": "Solar"}, {"nome": "Diego Vendramin", "time": "Furacões", "v": 3150, "cid": "Joinville/SC", "data": "15/12", "prod": "Limpeza"}, {"nome": "Wesley Martins", "time": "Comando Solar", "v": 2359.92, "cid": "Curitiba/PR", "data": "15/12", "prod": "Seguro"}, {"nome": "Cristhian Ivan Verbinem", "time": "Comando Solar", "v": 37000.0, "cid": "Joinville/SC", "data": "14/12", "prod": "Solar"}, {"nome": "Dionei Beck", "time": "Raios de Fúria", "v": 21232, "cid": "Indaial/SC", "data": "14/12", "prod": "Solar"}, {"nome": "Diego Vendramin", "time": "Furacões", "v": 19426, "cid": "Joinville/SC", "data": "14/12", "prod": "Solar"}, {"nome": "L&G Representação", "time": "Tubarões do Sol", "v": 19203.24, "cid": "Jaraguá do Sul/SC", "data": "14/12", "prod": "Solar"}], "nvendas": 203};
+(function(){
+  function fit(){var s=document.getElementById('stage'),k=Math.min(innerWidth/1920,innerHeight/1080);s.style.transform='translate(-50%,-50%) scale('+k+')'}
+  fit();addEventListener('resize',fit);
+  var brl=function(v){return Math.round(v).toLocaleString('pt-BR')};
+  var mi=function(v){return v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' mi':v>=1000?'R$ '+brl(v/1000)+' mil':'R$ '+brl(v)};
+  var esc=function(s){var e=document.createElement('span');e.textContent=s==null?'':String(s);return e.innerHTML};
+  var $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=null,shown=10000000,anim=0;
+  function countTo(target,dur){
+    var from=shown,t0=null,my=++anim,el=$('count');
+    if(reduce||dur===0){shown=target;el.textContent=brl(target);return}
+    requestAnimationFrame(function st(t){if(my!==anim)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(target-from)*e;el.textContent=brl(shown);if(k<1)requestAnimationFrame(st)})
+  }
+  // urso
+  var frasesBase=['Esse mês tá devagar…','Já era, esse mês é meu!','Nesse ritmo, posso dormir mais 6 meses.','Já entraram em férias?','Cadê os caras que iam me derrubar?'];
+  var frases=frasesBase,bi=0,bb=$('bubble'),hold=0;
+  bb.textContent=frases[0];
+  if(!reduce)setInterval(function(){if(Date.now()<hold||frases.length<2)return;bb.classList.add('out');setTimeout(function(){bi=(bi+1)%frases.length;bb.textContent=frases[bi];bb.classList.remove('out')},500)},6000);
+  function say(t,ms){hold=Date.now()+ms;bb.classList.add('out');setTimeout(function(){bb.textContent=t;bb.classList.remove('out')},400)}
+  // rolagem da confra
+  var win=$('cwin'),idleUntil=performance.now()+9000,acc=0,last=performance.now(),ending=false;
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){win.addEventListener(ev,function(){idleUntil=performance.now()+30000},{passive:true})});
+  if(!reduce)(function loop(now){
+    var dt=now-last;last=now;
+    if(now>idleUntil&&!ending&&win.scrollHeight>win.clientHeight+2){
+      var max=win.scrollHeight-win.clientHeight;
+      if(win.scrollTop>=max-1){ending=true;setTimeout(function(){win.scrollTo({top:0,behavior:'smooth'});idleUntil=performance.now()+9000;ending=false},4000)}
+      else{acc+=dt/1000*28;if(acc>=1){win.scrollTop+=Math.floor(acc);acc-=Math.floor(acc)}}
+    }
+    requestAnimationFrame(loop)})(last);
+
+  function render(d,first){
+    var prev=cur;cur=d;
+    var falta=Math.max(0,d.meta-d.total),pct=Math.min(1,d.total/d.meta),pctTxt=(d.total/d.meta*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+    $('ate').textContent=d.ate;$('gen').textContent='Atualizado em '+d.gerado;
+    $('ja').textContent=mi(d.total);$('pct').textContent=pctTxt;
+    countTo(falta,first?2200:2600);
+    var bl=$('barlab');bl.textContent=pctTxt;
+    setTimeout(function(){$('bar').style.width=(pct*100)+'%';bl.style.left='calc('+(pct*100)+'% - 70px)';bl.style.opacity=1},first?200:0);
+    if(pct>=1){frases=['Bateram a meta… buááá'];$('faceSmug').style.display='none';$('faceCry').style.display='';$('tag').textContent='Meta batida: urso derrubado!';bb.textContent=frases[0]}
+    var mx=Math.max.apply(null,d.teams.map(function(t){return t.v}))||1,th='';
+    d.teams.forEach(function(t){th+='<div class="trow"><span>'+esc(t.nome)+'</span><span class="b"><i style="width:'+(first?0:Math.max(.8,t.v/mx*100))+'%" data-w="'+(t.v/mx*100)+'"></i></span><span class="v">'+mi(t.v)+'</span><span class="p">'+(t.v/d.meta*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%</span></div>'});
+    $('teams').innerHTML=th;
+    if(first)setTimeout(function(){document.querySelectorAll('.trow .b i').forEach(function(i){i.style.width=Math.max(.8,+i.getAttribute('data-w'))+'%'})},300);
+    var top=d.rank.slice(0,10),cut=top.length?top[top.length-1].v:0;$('corte').textContent=mi(cut);
+    var h='';d.rank.forEach(function(r,i){
+      if(i===10)h+='<div class="sep"><span>Na disputa por uma vaga</span></div>';
+      var o=i>=10;
+      h+='<div class="cr'+(o?' o':'')+(i===0?' t1':'')+'"><span class="num">'+(i+1)+'</span><span class="nm">'+esc(r.nome)+'<small>'+esc(r.time)+'</small></span><span class="q">'+r.qtd+'</span><span class="q">'+r.cli+'</span><span class="vl">'+mi(r.v)+(o?'<small>faltam '+mi(Math.max(0,cut-r.v))+'</small>':'')+'</span></div>'});
+    var st=win.scrollTop;$('clist').innerHTML=h;win.scrollTop=st;
+    var tk='';d.rec.forEach(function(r){tk+='<span class="it"><span class="d">'+esc(r.data)+'</span><b>'+esc(r.nome)+'</b> · '+esc(r.time)+' · '+esc(r.prod)+(r.cid?' · '+esc(r.cid):'')+' · <b>'+mi(r.v)+'</b></span>'});
+    $('run').innerHTML=tk+tk;
+    // venda nova
+    if(prev&&d.total>prev.total+0.5){
+      var dif=d.total-prev.total,t=$('toast');
+      var who=d.rec&&d.rec[0]&&(!prev.rec||!prev.rec[0]||d.rec[0].nome!==prev.rec[0].nome||d.rec[0].v!==prev.rec[0].v)?' · '+esc(d.rec[0].nome):'';
+      t.innerHTML='Venda lançada! <b>+'+mi(dif)+'</b>'+who;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},7000);
+      var bear=document.querySelector('.bearbox');if(bear&&!reduce){bear.classList.remove('hit');void bear.offsetWidth;bear.classList.add('hit')}
+      var big=document.querySelector('.big');big.classList.add('flash');setTimeout(function(){big.classList.remove('flash')},1500);
+      if(pct<1)say(['Ai! Essa doeu…','Ei, calma aí!','Foi sorte…','Opa, acordaram?'][Math.floor(Math.random()*4)],9000);
+    }
+  }
+  if(DATA)render(DATA,true);
+  // ao vivo: quando novas vendas são publicadas, os números se atualizam sem recarregar
+  (async function(){
+    try{
+      if(!window.claude||!claude.use)return;
+      var db=await claude.use('db');if(!db)return;
+      db.doc('live/main').onSnapshot(function(snap){
+        if(!snap||!snap.exists)return;var x=snap.data();
+        $('live').classList.add('on');
+        if(x&&x.data&&(!cur||x.data.gen>cur.gen))render(x.data,!cur);
+      },function(){});
+    }catch(e){}
+  })();
+  setTimeout(function(){location.reload()},5*60*1000);
+})();
+</script>
+</body>
+</html>
